@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>CodeComp</title>
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="nb-page">
+
+      <!-- Navbar + Hero (alto completo de la pantalla) -->
+      <div class="nb-hero-wrap">
+        <nav class="nb-nav">
+          <div class="nb-nav-inner">
+            <div class="nb-nav-left">
+              <span class="nb-brand" translate="no">CODECOMP</span>
+              <div class="nb-nav-links" id="nav-links"></div>
+            </div>
+            <div class="nb-nav-actions">
+              <a href="#preguntas" class="nb-btn-white">Preguntas</a>
+              <a href="#plataforma" class="nb-btn-blue">Empezar</a>
+            </div>
+          </div>
+        </nav>
+
+        <section class="nb-hero">
+          <div class="nb-hero-foto" style="background-image: url('img/hero-edificio-ingenieria.webp')"></div>
+          <div class="nb-hero-grid"></div>
+          <img class="nb-hero-ufps" src="img/logo-ufps-blanco.png" alt="UFPS Ocaña" width="500" height="500" />
+
+          <!-- Textos flotantes: los pinta js/main.js -->
+          <div class="nb-hero-deco" id="hero-deco" aria-hidden="true"></div>
+
+          <div class="nb-hero-inner">
+            <h1 class="nb-hero-title" translate="no">CODECOMP</h1>
+            <p class="nb-hero-lead">Resuelve ejercicios, envía tu código y recibe el veredicto al instante. Una plataforma hecha para entrenar programación competitiva sin salir del editor.</p>
+
+            <div class="nb-hero-actions">
+              <a href="#plataforma" class="nb-hero-btn-white">Empieza ahora <span class="nb-mono">→</span></a>
+              <a href="#herramientas" class="nb-hero-btn-blue">Ver retos</a>
+              <img src="img/cat-pixel.png" alt="" width="512" height="512" class="nb-hero-cat nb-cat-float" />
+            </div>
+
+            <div class="nb-terminal" translate="no">
+              <span>$</span>
+              <span>codecomp run --lang cpp --test all</span>
+              <span class="nb-terminal-caret"></span>
+            </div>
+
+            <div class="nb-stats" id="hero-stats"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 01 Por qué CODECOMP -->
+      <section id="plataforma" class="nb-sec">
+        <div class="nb-sectag">
+          <span class="nb-sectag-label">01 — Por qué CODECOMP</span>
+          <span class="nb-sectag-rule"></span>
+        </div>
+
+        <div class="nb-lead-panel">
+          <div>
+            <span class="nb-lead-kicker">Editor multilenguaje</span>
+            <h2 class="nb-lead-title"><span id="lang-count"></span> lenguajes</h2>
+            <p class="nb-lead-text">Escoges un ejercicio y lo resuelves en el lenguaje que domines. Cada uno abre con su plantilla lista: la estructura base ya está escrita y solo te queda resolver.</p>
+          </div>
+          <div class="nb-lead-langs" id="lead-langs"></div>
+        </div>
+
+        <div class="nb-grid">
+          <div class="nb-card is-pad">
+            <div class="nb-feature-icon">!</div>
+            <h3 class="nb-card-title">Respuesta inmediata</h3>
+            <p class="nb-card-text">Cada envío se compara con los casos de prueba del ejercicio y te dice exactamente qué pasó: qué caso falló, el tiempo y la salida obtenida.</p>
+            <div class="nb-meter"><div></div></div>
+          </div>
+          <div class="nb-card is-pad">
+            <div class="nb-feature-icon">//</div>
+            <h3 class="nb-card-title">Ruta por dificultad</h3>
+            <p class="nb-card-text">Los ejercicios están agrupados por categoría y nivel, así siempre sabes qué sigue en vez de saltar de un tema a otro sin orden.</p>
+            <div class="nb-chips is-tight">
+              <span class="nb-chip">Básico</span><span class="nb-chip">Intermedio</span><span class="nb-chip">Avanzado</span>
+            </div>
+          </div>
+          <div class="nb-card is-pad">
+            <div class="nb-feature-icon">++</div>
+            <h3 class="nb-card-title">Progreso que se queda</h3>
+            <p class="nb-card-text">Tu historial de envíos, los ejercicios resueltos y los que marcaste como favoritos siguen ahí cada vez que vuelves a entrar.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 Herramientas -->
+      <section id="herramientas" class="nb-sec nb-sec-tight">
+        <div class="nb-sectag">
+          <span class="nb-sectag-label">02 — Herramientas</span>
+          <span class="nb-sectag-rule"></span>
+        </div>
+        <h2 class="nb-sec-title is-tools">Herramientas pensadas para ganar</h2>
+        <div class="nb-grid is-wide">
+          <div class="nb-card is-pad is-col">
+            <div class="nb-feature-icon">&gt;_</div>
+            <h3 class="nb-card-title is-tool">Editor con jueza integrada</h3>
+            <p class="nb-card-text is-grow">Escribe, ejecuta y envía desde la misma pantalla. La jueza corre tu código contra los casos de prueba y devuelve el veredicto.</p>
+            <div class="nb-spec">
+              <div class="nb-spec-row"><span class="nb-spec-label">Ejecución</span><span class="nb-spec-value">Automática</span></div>
+              <div class="nb-spec-row"><span class="nb-spec-label">Casos de prueba</span><span class="nb-spec-value">Incluidos</span></div>
+              <div class="nb-spec-row"><span class="nb-spec-label">Veredicto</span><span class="nb-spec-value">Al instante</span></div>
+            </div>
+          </div>
+          <div class="nb-card is-pad is-col">
+            <div class="nb-feature-icon">#1</div>
+            <h3 class="nb-card-title is-tool">Torneos y grupos</h3>
+            <p class="nb-card-text is-grow">Compite contra otros en torneos con tiempo límite o entrena en grupo con retos compartidos y tabla de posiciones.</p>
+            <div class="nb-spec">
+              <div class="nb-spec-row"><span class="nb-spec-label">Modalidad</span><span class="nb-spec-value">Torneo o grupo</span></div>
+              <div class="nb-spec-row"><span class="nb-spec-label">Duración</span><span class="nb-spec-value">Configurable</span></div>
+              <div class="nb-spec-row"><span class="nb-spec-label">Ranking</span><span class="nb-spec-value">En vivo</span></div>
+            </div>
+          </div>
+          <div class="nb-card is-pad is-col">
+            <div class="nb-feature-icon">[]</div>
+            <h3 class="nb-card-title is-tool">Biblioteca de ejercicios</h3>
+            <p class="nb-card-text is-grow">Un catálogo organizado por tema para encontrar rápido qué practicar, con favoritos para volver a lo que te costó resolver.</p>
+            <div class="nb-chips">
+              <span class="nb-chip">Algoritmos</span><span class="nb-chip">Estructuras</span><span class="nb-chip">Grafos</span>
+              <span class="nb-chip">DP</span><span class="nb-chip">Matrices</span><span class="nb-chip">Recursividad</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 Noticias: las tarjetas las pinta js/main.js -->
+      <section id="noticias" class="nb-sec nb-sec-tight">
+        <div class="nb-sectag">
+          <span class="nb-sectag-label">03 — Noticias</span>
+          <span class="nb-sectag-rule"></span>
+        </div>
+        <h2 class="nb-sec-title is-news">Lo último de la plataforma</h2>
+        <div class="nb-grid" id="news-grid"></div>
+      </section>
+
+      <!-- 04 Preguntas frecuentes: la lista la pinta js/main.js -->
+      <section id="preguntas" class="nb-sec nb-sec-tight is-narrow">
+        <div class="nb-faq-head">
+          <span class="nb-sectag-label">04 — Preguntas frecuentes</span>
+          <h2 class="nb-sec-title is-faq">Todo lo que necesitas saber</h2>
+        </div>
+        <div class="nb-faq-list" id="faq-list"></div>
+      </section>
+
+      <footer class="nb-foot">
+        <div class="nb-foot-top">
+          <div class="nb-foot-brand">
+            <img class="nb-footer-ufps" src="img/logo-ufps-blanco.png" alt="UFPS Ocaña" width="500" height="500" loading="lazy" />
+            <span class="nb-foot-name" translate="no">CODECOMP</span>
+          </div>
+          <div class="nb-foot-links" id="foot-links"></div>
+        </div>
+        <div class="nb-foot-bottom">
+          <p class="nb-foot-copy">© <span id="anio"></span> CODECOMP</p>
+          <a href="#" class="nb-footer-link nb-foot-small">Volver arriba ↑</a>
+        </div>
+      </footer>
+
+    </div>
+    <script src="js/main.js"></script>
+  </body>
+</html>
