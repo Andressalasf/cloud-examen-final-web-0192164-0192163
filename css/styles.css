@@ -1,0 +1,266 @@
+/* ============================================================
+   Sistema visual Neubrutalismo — CODECOMP
+   Version estatica de la pagina de inicio (HTML, CSS y JS).
+   ============================================================ */
+
+:root {
+  --nb-blue: #0736FE;
+  --nb-blue-dark: #0428C9;
+  --nb-blue-deep: #00072b;   /* superficies oscuras: panel de retroalimentacion */
+  --nb-pink: #FF6FA5;        /* marcas de favorito */
+  --nb-black: #000;
+  --nb-canvas: #E9EDFB;      /* fondo del area central del tablero */
+  --nb-hover: #F2F4FD;       /* fondo al pasar el cursor por una fila clara */
+  --nb-ink-mute: #5A6070;    /* texto apagado: pronto, deshabilitado, pies */
+  --nb-ink-soft: #3B4252;    /* texto secundario sobre blanco */
+  --nb-danger: #B00020;      /* errores de formulario */
+  --nb-editor: #0B0B0F;      /* fondo del editor y de los bloques de codigo */
+  /* Hundimiento y cambio de color de lo pulsable. Se listan las propiedades:
+     con `all` el navegador vigila tambien las que no cambian. */
+  --nb-tr: transform 0.1s, box-shadow 0.1s, background-color 0.1s, color 0.1s;
+}
+
+
+/* ---------- Foco de teclado ---------- */
+.nb-page :where(a, button, [tabindex]):focus-visible { outline: 3px solid var(--nb-blue); outline-offset: 3px; }
+.nb-hero :where(a, button):focus-visible { outline-color: #000; }
+.nb-foot :where(a, button):focus-visible { outline-color: #fff; }
+
+/* ---------- Animaciones ---------- */
+@keyframes om-marquee  { from { transform: translateX(0); }   to { transform: translateX(-50%); } }
+@keyframes om-blink    { 0%,49% { opacity: 1; }               50%,100% { opacity: 0; } }
+@keyframes om-type     { from { width: 0; }                   to { width: 9.2ch; } }
+@keyframes om-caret    { 0%,49% { border-color: #fff; }       50%,100% { border-color: transparent; } }
+@keyframes om-float-a  { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-22px) rotate(-6deg); } }
+@keyframes om-float-b  { 0%,100% { transform: translateY(0) rotate(8deg); }  50% { transform: translateY(-16px) rotate(8deg); } }
+@keyframes om-float-c  { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-28px) rotate(-3deg); } }
+
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+
+/* ---------- HomePage ---------- */
+.nb-page { background: #fff; font-family: 'Space Grotesk', Helvetica, sans-serif; color: #000; min-height: 100vh; overflow-x: hidden; }
+.nb-page a { text-decoration: none; }
+
+.nb-nav-link { font-family: inherit; background: none; border: none; border-bottom: 2px solid transparent; color: #000; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; padding: 4px 2px; }
+.nb-nav-link:hover { color: var(--nb-blue); }
+
+.nb-btn-white { background: #fff; border: 2px solid #000; box-shadow: 4px 4px 0px #000; padding: 9px 18px; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: #000; display: inline-block; transition: var(--nb-tr); }
+.nb-btn-white:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000; color: #000; }
+.nb-btn-blue { background: var(--nb-blue); border: 2px solid #000; box-shadow: 4px 4px 0px #000; padding: 9px 18px; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; display: inline-block; transition: var(--nb-tr); }
+.nb-btn-blue:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000; color: #fff; }
+
+.nb-hero-btn-white { background: #fff; border: 2px solid #000; box-shadow: 5px 5px 0px #000; padding: clamp(12px,1.5vw,20px) clamp(20px,2.6vw,38px); font-weight: 700; font-size: clamp(13px,1.25vw,19px); text-transform: uppercase; letter-spacing: 0.06em; color: #000; display: inline-flex; align-items: center; gap: 10px; transition: var(--nb-tr); }
+.nb-hero-btn-white:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0px #000; color: #000; }
+.nb-hero-btn-blue { background: var(--nb-blue); border: 2px solid #000; box-shadow: 5px 5px 0px #000; padding: clamp(12px,1.5vw,20px) clamp(20px,2.6vw,38px); font-weight: 700; font-size: clamp(13px,1.25vw,19px); text-transform: uppercase; letter-spacing: 0.06em; color: #fff; display: inline-block; transition: var(--nb-tr); }
+.nb-hero-btn-blue:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0px #000; color: #fff; }
+
+.nb-btn-white, .nb-btn-blue, .nb-hero-btn-white, .nb-hero-btn-blue { cursor: pointer; font-family: inherit; }
+
+.nb-card { background: #fff; border: 2px solid #000; box-shadow: 4px 4px 0px #000; transition: var(--nb-tr); }
+.nb-card:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000; }
+.nb-card.is-pad { padding: 28px; }
+.nb-card.is-col { display: flex; flex-direction: column; }
+.nb-card-title { font-size: clamp(19px,1.7vw,26px); font-weight: 700; margin: 0 0 10px; letter-spacing: -0.02em; }
+.nb-card-title.is-tool { font-size: clamp(18px,1.6vw,25px); letter-spacing: normal; }
+.nb-card-title.is-news { font-size: clamp(18px,1.6vw,24px); margin-bottom: 12px; line-height: 1.25; }
+.nb-card-text { margin: 0; font-size: clamp(14px,1.1vw,17px); line-height: 1.55; font-weight: 500; }
+.nb-card-text.is-grow { flex: 1; margin-bottom: 22px; }
+.nb-feature-icon { width: 64px; height: 64px; background: var(--nb-blue); color: #fff; border: 2px solid #000; display: grid; place-items: center; font-family: 'Press Start 2P', monospace; font-size: 18px; margin-bottom: 22px; }
+.nb-meter { height: 20px; border: 2px solid #000; background: #fff; padding: 2px; margin-top: 20px; }
+.nb-meter > div { height: 100%; width: 92%; background: var(--nb-blue); }
+.nb-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.nb-chips.is-tight { gap: 8px; margin-top: 18px; }
+.nb-chip { background: var(--nb-blue); color: #fff; border: 2px solid #000; padding: 6px 12px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; }
+.nb-chip.is-tag { padding: 5px 11px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.nb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.nb-grid.is-wide { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.nb-lead-panel + .nb-grid { margin-top: 24px; }
+/* Ficha de caracteristicas al pie de las tarjetas de herramientas */
+.nb-spec { border-bottom: 2px solid #000; }
+.nb-spec-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 2px solid #000; padding: 10px 0; }
+.nb-spec-label { font-weight: 700; font-size: 15px; }
+.nb-spec-value { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; background: var(--nb-blue); color: #fff; padding: 4px 9px; white-space: nowrap; }
+
+/* Noticias */
+.nb-news { overflow: hidden; }
+.nb-news-img { border-bottom: 2px solid #000; background: var(--nb-blue); }
+.nb-news-img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.nb-news-body { padding: 26px; display: flex; flex-direction: column; flex: 1; }
+.nb-news-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.nb-news-date { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11.5px; letter-spacing: 0.1em; color: #555; }
+
+.nb-footer-ufps { flex: 0 0 auto; width: clamp(30px, 2.6vw, 44px); height: auto; }
+.nb-footer-link { color: #DDE3FF; }
+.nb-footer-link:hover { color: #fff; }
+.nb-footer-btn { font-family: inherit; font-size: 15px; font-weight: 500; background: none; border: none; padding: 0; cursor: pointer; }
+
+.nb-brand { font-family: 'Press Start 2P', monospace; font-size: 15px; color: #000; letter-spacing: 1px; }
+a.nb-brand:hover { color: var(--nb-blue); }
+.nb-nav { background: #fff; border-bottom: 3px solid #000; flex: 0 0 auto; z-index: 50; }
+.nb-nav-left { display: flex; align-items: center; gap: 36px; }
+.nb-nav-actions { display: flex; align-items: center; gap: 12px; }
+.nb-nav-inner { max-width: 1280px; margin: 0 auto; padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.nb-nav-links { display: flex; gap: 22px; }
+
+/* ---- Secciones de contenido (01 a 04) ---- */
+.nb-sec { max-width: 1120px; margin: 0 auto; padding: 72px 28px 84px; scroll-margin-top: 20px; }
+.nb-sec-tight { padding-top: 0; }
+.nb-sec.is-narrow { max-width: 820px; }
+.nb-sectag { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+.nb-sectag-label { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: clamp(11px,0.95vw,15px); text-transform: uppercase; letter-spacing: 0.16em; color: #fff; background: var(--nb-blue); padding: 6px 12px; }
+.nb-sectag-rule { flex: 1; height: 3px; background: #000; display: block; }
+.nb-sec-title { font-family: 'Press Start 2P', monospace; color: #000; margin: 0; }
+.nb-sec-title.is-tools { font-size: clamp(20px,3.4vw,46px); text-shadow: 3px 3px 0px var(--nb-blue), -2px -2px 0px var(--nb-blue), 2px -2px 0px var(--nb-blue), -2px 2px 0px var(--nb-blue), 5px 5px 0px #000; margin-bottom: 40px; line-height: 1.35; max-width: 720px; }
+.nb-sec-title.is-news { font-size: clamp(17px,2.4vw,32px); text-shadow: 3px 3px 0px var(--nb-blue); margin-bottom: 36px; line-height: 1.4; max-width: 640px; }
+.nb-sec-title.is-faq { font-size: clamp(18px,2.8vw,38px); text-shadow: 4px 4px 0px var(--nb-blue); line-height: 1.4; }
+
+/* Panel destacado de la seccion 01: texto a la izquierda, lenguajes a la derecha */
+.nb-lead-panel { background: var(--nb-blue); border: 2px solid #000; box-shadow: 6px 6px 0px #000;
+  padding: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: 1.15fr 1fr;
+  gap: clamp(24px, 3vw, 40px); align-items: center; }
+.nb-lead-kicker { display: inline-block; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; background: #fff; border: 2px solid #000; padding: 6px 12px; margin-bottom: 18px; }
+.nb-lead-title { font-family: 'Press Start 2P', monospace; font-size: clamp(16px,2.1vw,30px); color: #fff; text-shadow: 3px 3px 0px #000; margin: 0 0 16px; line-height: 1.45; }
+.nb-lead-text { margin: 0; color: #fff; font-size: clamp(14px,1.15vw,18px); line-height: 1.6; font-weight: 500; }
+.nb-lead-langs { display: flex; flex-wrap: wrap; gap: 12px; align-content: center; }
+.nb-lead-lang { background: #fff; border: 2px solid #000; box-shadow: 4px 4px 0px #000; padding: 9px 17px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14.5px; }
+
+/* ---- Hero ---- */
+.nb-hero-wrap { height: 100dvh; display: flex; flex-direction: column; }
+/* Azul del dibujo de fondo, un punto más oscuro que --nb-blue. */
+.nb-hero { background: #0A30D0; border-bottom: 3px solid #000; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+/* inset negativo: el desenfoque deja los bordes transparentes y así quedan fuera. */
+.nb-hero-foto { position: absolute; inset: -12px; pointer-events: none; background-size: cover; background-position: center; background-repeat: no-repeat; filter: blur(5px); opacity: 0.5; }
+.nb-hero-ufps { position: absolute; left: clamp(12px, 1.6vw, 28px); top: clamp(12px, 1.6vw, 28px); width: clamp(30px, 10.8vw, 103px); height: auto; opacity: 0.75; pointer-events: none; }
+.nb-hero-grid { position: absolute; inset: 0; pointer-events: none; background-image:
+  repeating-linear-gradient(0deg,  rgba(255,255,255,0.16) 0 1px, transparent 1px 56px),
+  repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 56px); }
+.nb-hero-deco { position: absolute; inset: 0; pointer-events: none; }
+/* Posicion, tamano y ritmo de cada texto vienen de HERO_TEXTS (HomePage). */
+.nb-hero-text { position: absolute; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; animation: var(--nb-float, om-float-a) var(--nb-dur, 9s) ease-in-out infinite; }
+.nb-hero-lead { margin: 0 auto clamp(20px,3.6vh,40px); font-size: clamp(15px,1.6vw,24px); line-height: 1.6; color: #fff; font-weight: 500; max-width: min(760px,88%); }
+.nb-hero-cat { width: clamp(46px,4.6vw,78px); align-self: center; pointer-events: none; }
+/* El gato se mece igual en el hero, en el panel de sesion y en las tarjetas de registro. */
+.nb-cat-float { height: auto; image-rendering: pixelated; animation: om-float-b 6s ease-in-out infinite; }
+.nb-hero-title {
+  font-family: 'Press Start 2P', monospace;
+  color: #fff;
+  text-shadow: 0.07em 0.07em 0px #0D0F45;
+  font-size: clamp(20px, 7.8vw, 140px);
+  line-height: 1;
+  margin: 0 0 clamp(18px,3vh,38px);
+  display: inline-block;
+  overflow: hidden;
+  border-right: 0.09em solid #fff;
+  width: 9.2ch;
+  white-space: nowrap;
+  animation: om-type 1.9s steps(9,end) 0.35s both, om-caret 0.75s steps(1) 2.4s infinite;
+}
+.nb-hero-inner { position: relative; width: 100%; max-width: 1400px; margin: 0 auto; padding: clamp(28px,5vh,72px) clamp(16px,3vw,32px); text-align: center; }
+.nb-hero-actions { display: flex; flex-wrap: wrap; gap: clamp(12px,1.4vw,20px); justify-content: center; margin-bottom: clamp(20px,3.4vh,38px); }
+.nb-terminal { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; background: #000; border: 2px solid #000; box-shadow: 5px 5px 0px var(--nb-blue); padding: clamp(8px,1.1vw,14px) clamp(12px,1.6vw,22px); font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: clamp(11px,1.05vw,16px); color: #fff; }
+.nb-terminal-caret { width: 0.6em; height: 1.1em; background: #fff; display: inline-block; animation: om-blink 1s steps(1) infinite; }
+.nb-stats { display: flex; flex-wrap: wrap; gap: clamp(10px,1.4vw,20px); justify-content: center; margin-top: clamp(18px,3.2vh,36px); }
+.nb-stat { background: #fff; border: 2px solid #000; box-shadow: 5px 5px 0px #000; padding: clamp(8px,1vw,14px) clamp(10px,1.2vw,18px); text-align: left; }
+.nb-stat-label { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: clamp(8px,0.7vw,11px); letter-spacing: 0.16em; text-transform: uppercase; color: var(--nb-blue); margin-bottom: 4px; }
+.nb-stat-value { font-family: 'Press Start 2P', monospace; font-size: clamp(10px,1.1vw,17px); color: #000; }
+
+/* FAQ: se expande a la altura real del texto en vez de un máximo fijo,
+   que en móvil recortaba las respuestas largas. */
+.nb-faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms ease-out; }
+.nb-faq-body.is-open { grid-template-rows: 1fr; }
+.nb-faq-body > div { overflow: hidden; }
+.nb-faq-head { text-align: center; margin-bottom: 36px; }
+.nb-faq-head .nb-sectag-label { display: inline-block; margin-bottom: 20px; }
+.nb-faq-list { display: flex; flex-direction: column; gap: 16px; }
+.nb-faq-item { background: #fff; border: 2px solid #000; box-shadow: 4px 4px 0px #000; }
+.nb-faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; padding: 18px 20px; background: transparent; border: none; cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-size: clamp(15px,1.4vw,20px); font-weight: 700; color: #000; }
+.nb-faq-q:focus-visible { outline-offset: -3px; }
+.nb-faq-mark { width: 32px; height: 32px; flex-shrink: 0; background: var(--nb-blue); color: #fff; border: 2px solid #000; display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 16px; }
+.nb-faq-a { margin: 0; padding: 16px 20px 20px; font-size: clamp(14px,1.1vw,17px); line-height: 1.6; font-weight: 500; border-top: 2px solid #000; }
+
+/* ---------- Pie del inicio ---------- */
+.nb-foot { background: #000; border-top: 3px solid #000; padding: 40px 28px 24px; }
+.nb-foot-top { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 22px; border-bottom: 2px solid #fff; }
+.nb-foot-brand { display: flex; align-items: center; gap: 16px; }
+.nb-foot-name { font-family: 'Press Start 2P', monospace; font-size: 15px; color: #fff; }
+.nb-foot-links { display: flex; flex-wrap: wrap; gap: 24px; }
+.nb-foot-bottom { max-width: 1120px; margin: 0 auto; padding-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.nb-foot-copy { margin: 0; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+.nb-foot-small { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+/* --- Tablet: el navbar aprieta los enlaces antes de esconderlos --- */
+@media (max-width: 900px) and (min-width: 641px) {
+  .nb-nav-links { gap: 14px; }
+  .nb-nav-link  { font-size: 13px; }
+  .nb-nav-inner { padding: 14px 20px; }
+}
+
+/* --- La decoración flotante estorba en cuanto se estrecha el hero --- */
+@media (max-width: 900px) {
+  /* El hero crece con su contenido en vez de recortarlo a 100dvh.
+     La decoración sigue recortada al hero (overflow:hidden), así que
+     no se derrama sobre la sección siguiente. */
+  .nb-hero-wrap { height: auto; min-height: 100dvh; }
+
+  /* Un título que imponga: ocupa casi todo el ancho disponible */
+  .nb-hero-title { font-size: clamp(30px, 9.6vw, 78px); }
+
+  /* La decoración se queda, pero como textura de fondo: más tenue,
+     más pequeña y arrinconada en las bandas vacías de arriba y abajo. */
+  .nb-hero-deco { opacity: 0.55; }
+  .nb-hero-text.hide-sm { display: none; }
+}
+
+/* --- El panel destacado de la 01 no cabe a dos columnas --- */
+@media (max-width: 860px) {
+  .nb-lead-panel { grid-template-columns: 1fr; }
+}
+
+/* --- Móvil --- */
+@media (max-width: 640px) {
+  .nb-nav-links { display: none; }
+  .nb-nav-inner { padding: 14px 16px; gap: 12px; flex-wrap: wrap; }
+  .nb-btn-white,
+  .nb-btn-blue { padding: 8px 12px; font-size: 12px; box-shadow: 3px 3px 0px #000; letter-spacing: 0.03em; }
+
+
+  /* Botones del hero a ancho completo: en fila quedaban demasiado juntos */
+  .nb-hero-actions { flex-direction: column; align-items: stretch; }
+  .nb-hero-actions .nb-hero-btn-white,
+  .nb-hero-actions .nb-hero-btn-blue { width: 100%; justify-content: center; text-align: center; }
+  .nb-hero-cat { width: 64px; }
+
+  .nb-terminal { flex-wrap: wrap; justify-content: center; word-break: break-word; font-size: 11px; }
+
+  /* Rejilla de 2 columnas: con flex-wrap quedaban filas desparejas */
+  .nb-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .nb-stat { box-shadow: 3px 3px 0px #000; }
+
+  .nb-sec { padding: 52px 18px 60px; }
+  .nb-sec-tight { padding-top: 0; }
+
+}
+
+/* --- Pantallas muy angostas: el nombre y los botones ya no caben juntos --- */
+@media (max-width: 460px) {
+  .nb-nav-left { gap: 0; }
+  .nb-brand { font-size: 12px; }
+  .nb-btn-white,
+  .nb-btn-blue { padding: 7px 10px; font-size: 11px; }
+  .nb-hero-inner { padding: 24px 14px; }
+}
+
+
+/* ============================================================
+   Menos movimiento
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nb-hero-text, .nb-cat-float, .nb-terminal-caret, .nb-hero-title { animation: none; }
+  .nb-faq-body { transition: none; }
+}
